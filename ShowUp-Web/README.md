@@ -27,7 +27,7 @@ It runs in the browser on a phone or a laptop, installs to the home screen as a 
 
 | Habit | Daily target |
 |---|---|
-| **Study** | Study for 2 hours at 09:00 at my desk |
+| **Study** | Study for 2 hours at 08:00 at my desk |
 | **Read** | Read at least 20 pages at 21:00 in bed, then do skincare and go straight to sleep |
 | **Wake Early** | Wake up by 08:00, then immediately drink water and shower |
 | **English** | Practice English for 30 minutes at 17:00 at my desk, then shower |

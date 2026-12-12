@@ -56,7 +56,7 @@ body{padding-top:env(safe-area-inset-top)}
 .cd-l{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
 .cd-dot{width:7px;height:7px;border-radius:50%;background:var(--dot)}
 .cd-big{color:var(--fg);line-height:1.05}
-.cd-big.mono{font-family:'Geist Mono',ui-monospace,monospace;font-size:46px;font-weight:700;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.cd-big.mono{font-family:Geist,system-ui,sans-serif;font-size:46px;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums}
 .cd-big.txt{font-family:'Bricolage Grotesque',Geist,sans-serif;font-size:30px;font-weight:700;letter-spacing:-0.03em;line-height:1.1}
 .cd-sub{font-size:13px;color:#A1A1AE}
 .cd[data-tone=calm]{--fg:#EDEDF2;--dot:#8B8B98}
@@ -97,10 +97,17 @@ body{padding-top:env(safe-area-inset-top)}
 .meta{flex-grow:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .name{font-size:19px;font-weight:700;letter-spacing:-0.02em}
-.time{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;font-weight:600;line-height:18px;color:#A1A1AE;background:rgba(255,255,255,.06);padding:1px 8px;border-radius:999px;font-variant-numeric:tabular-nums;flex-shrink:0}
+.time{font-family:Geist,system-ui,sans-serif;font-size:13px;font-weight:700;letter-spacing:.02em;line-height:18px;color:#A1A1AE;background:rgba(255,255,255,.06);padding:1px 8px;border-radius:999px;font-variant-numeric:tabular-nums;flex-shrink:0}
 .badge{font-size:13px;font-weight:600;line-height:18px;color:var(--c);background:var(--c14);padding:1px 9px;border-radius:999px;opacity:0;transform:scale(.4);transform-origin:left center}
 .card.done .badge{opacity:1;transform:none}
 .desc{font-size:13px;line-height:1.5;color:#A1A1AE;margin-top:2px}
+
+/* aturan praktis */
+.rules{border-radius:22px;background:#14141A;border:1px solid rgba(255,255,255,.06);padding:16px;display:flex;flex-direction:column;gap:12px}
+.rules h2{margin:0;font-size:15px;font-weight:700;letter-spacing:-0.01em}
+.rules ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rules li{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.4;color:#C9C9D3}
+.rules .rt{flex-shrink:0;min-width:56px;text-align:center;font-weight:700;font-size:13px;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#EDEDF2;background:rgba(255,255,255,.07);padding:3px 8px;border-radius:999px}
 
 /* SQ3R reference, tucked into the Study card */
 .sq3r{border-top:1px solid rgba(255,255,255,.07)}
@@ -188,7 +195,7 @@ body{padding-top:env(safe-area-inset-top)}
 .pname,.pcount,.week{opacity:0}
 .pname{font-family:'Bricolage Grotesque',Geist,sans-serif;font-size:30px;font-weight:800;letter-spacing:-0.035em;color:#FFFFFF;line-height:1.1}
 .pcount{display:flex;flex-direction:column;align-items:center;margin-top:2px}
-.pnum{font-family:'Geist Mono',ui-monospace,monospace;font-size:92px;font-weight:700;letter-spacing:-0.05em;line-height:1;font-variant-numeric:tabular-nums;color:#FFFFFF;display:flex;align-items:baseline}
+.pnum{font-family:Geist,system-ui,sans-serif;font-size:92px;font-weight:700;letter-spacing:-0.03em;line-height:1;font-variant-numeric:tabular-nums;color:#FFFFFF;display:flex;align-items:baseline}
 .pnum .of{color:#4A4A55}
 .proll{display:inline-grid;overflow:hidden;padding:0 2px}
 .proll>span{grid-area:1/1}
@@ -441,6 +448,17 @@ body{padding-top:env(safe-area-inset-top)}
 
   <div id="cards" style="display:flex;flex-direction:column;gap:14px"></div>
 
+  <section class="rules" aria-label="Aturan praktis">
+    <h2 class="disp">Aturan praktis</h2>
+    <ul>
+      <li><span class="rt">06.00</span>Bangun</li>
+      <li><span class="rt">13.00</span>Makan siang maksimal</li>
+      <li><span class="rt">19.30</span>Makan malam maksimal</li>
+      <li><span class="rt">22.00</span>Layar mati</li>
+      <li><span class="rt">23.00</span>Tidur</li>
+    </ul>
+  </section>
+
   <div class="bottom">
     <div class="hint">Tahan lingkaran sampai penuh untuk check-in</div>
     <div id="resetZone"></div>
@@ -473,7 +491,7 @@ body{padding-top:env(safe-area-inset-top)}
 (function () {
   'use strict';
   var HABITS = [
-    { key: 'study', name: 'Study', time: '09.00', desc: 'Aku akan belajar selama 2 jam pukul 09.00 pagi di meja kos', p: 0.74, color: '#A78BFA',
+    { key: 'study', name: 'Study', time: '08.00', desc: 'Aku akan belajar selama 2 jam pukul 08.00 pagi di meja kos', p: 0.74, color: '#A78BFA',
       icon: 'M22 10 12 5 2 10l10 5 10-5Z M6 12v5c3 3 9 3 12 0v-5' },
     { key: 'read', name: 'Read', time: '21.00', desc: 'Aku akan membaca buku minimal 20 halaman pukul 21.00 malam di bedku, setelah membaca buku aku langsung skincare-an dan langsung tidur', p: 0.58, color: '#60A5FA',
       icon: 'M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2Z M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7Z' },
@@ -711,17 +729,17 @@ body{padding-top:env(safe-area-inset-top)}
   /* ───────── countdown ───────── */
   function cdInfo() {
     var n = now(), c = count(), pending = HABITS.filter(function (h) { return !S.done[h.key]; }).map(function (h) { return h.name; });
-    var target = new Date(n); target.setHours(21, 0, 0, 0);
+    var target = new Date(n); target.setHours(22, 0, 0, 0);
     var midnight = new Date(n); midnight.setHours(24, 0, 0, 0);
     var off = n >= target;
     app.classList.toggle('off', off);
     if (c === 4) return off
       ? { tone: 'done', label: 'Semua beres hari ini', big: 'Sampai besok.', mono: false, sub: 'Hari berganti dalam ' + fmt(midnight - n) }
       : { tone: 'done', label: 'Semua beres hari ini', big: fmt(target - n), mono: true, sub: 'Gadget off dalam waktu segitu. Nikmati malamnya.' };
-    if (off) return { tone: 'off', label: 'Sudah lewat 21.00', big: 'Gadget off. Sampai besok.', mono: false, sub: 'Hari berganti dalam ' + fmt(midnight - n) + ' · masih bisa check-in' };
+    if (off) return { tone: 'off', label: 'Sudah lewat 22.00', big: 'Gadget off. Sampai besok.', mono: false, sub: 'Hari berganti dalam ' + fmt(midnight - n) + ' · masih bisa check-in' };
     if (target - n <= 30 * 60000) return { tone: 'urgent', label: 'Gadget off dalam', big: fmt(target - n), mono: true, sub: joinNames(pending) + ' belum. Sekarang atau besok.' };
-    if (n.getHours() >= 19) return { tone: 'warm', label: 'Gadget off dalam', big: fmt(target - n), mono: true, sub: joinNames(pending) + ' belum.' };
-    return { tone: 'calm', label: 'Gadget off dalam', big: fmt(target - n), mono: true, sub: (4 - c) + ' habit lagi · deadline pribadi 21.00' };
+    if (n.getHours() >= 20) return { tone: 'warm', label: 'Gadget off dalam', big: fmt(target - n), mono: true, sub: joinNames(pending) + ' belum.' };
+    return { tone: 'calm', label: 'Gadget off dalam', big: fmt(target - n), mono: true, sub: (4 - c) + ' habit lagi · layar mati 22.00' };
   }
   function renderCountdown() {
     var cd = cdInfo(), big = $('cdBig');
