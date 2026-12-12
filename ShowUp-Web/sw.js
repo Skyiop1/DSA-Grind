@@ -1,6 +1,6 @@
 /* ShowUp service worker: keeps the app shell available offline.
    Supabase API calls are never cached; the page keeps its own offline queue. */
-const VERSION = 'showup-v7';
+const VERSION = 'showup-v8';
 const SHELL = [
   './',
   './index.html',
