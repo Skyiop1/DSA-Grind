@@ -96,7 +96,8 @@ struct GeminiKeySlot: Identifiable {
 
 final class AppSettings: ObservableObject {
     static let shared = AppSettings()
-    static let defaultGeminiModel = "gemini-3.5-transcribe"
+    static let defaultGeminiModel = "gemini-transcribe-1"
+    private static let legacyGeminiModels: Set<String> = ["gemini-3.5-transcribe"]
     static let geminiKeyURL = URL(string: "https://aistudio.google.com/apikey")!
 
     private let d = UserDefaults.standard
@@ -122,12 +123,19 @@ final class AppSettings: ObservableObject {
         ])
         hotkey = HotkeyChoice(rawValue: d.string(forKey: "hotkey") ?? "") ?? .commandOption
         hotkeyMode = HotkeyMode(rawValue: d.string(forKey: "hotkeyMode") ?? "") ?? .toggle
-        // Carry over saved Gemini model from earlier multi-provider versions if present.
+        // Carry over saved Gemini model from earlier multi-provider versions if present,
+        // and auto-migrate legacy preview model IDs to the current default.
         let legacyModel = (d.dictionary(forKey: "transcriptionModels") as? [String: String])?["gemini"]
-        let savedModel = d.string(forKey: "geminiModel") ?? legacyModel ?? ""
-        geminiModel = savedModel.trimmingCharacters(in: .whitespaces).isEmpty
-            ? Self.defaultGeminiModel
-            : savedModel
+        let savedModel = (d.string(forKey: "geminiModel") ?? legacyModel ?? "")
+            .trimmingCharacters(in: .whitespaces)
+        if savedModel.isEmpty || Self.legacyGeminiModels.contains(savedModel) {
+            geminiModel = Self.defaultGeminiModel
+            if Self.legacyGeminiModels.contains(savedModel) {
+                d.set(Self.defaultGeminiModel, forKey: "geminiModel")
+            }
+        } else {
+            geminiModel = savedModel
+        }
         geminiSmart = d.bool(forKey: "geminiSmart")
         language = d.string(forKey: "language") ?? "auto"
         microphoneID = d.string(forKey: "microphoneID") ?? ""

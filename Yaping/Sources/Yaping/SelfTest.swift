@@ -9,9 +9,12 @@ enum SelfTest {
         print("model=\(s.effectiveGeminiModel) smart=\(s.geminiSmart) keys=\(slots)")
         do {
             let t0 = Date()
-            let result = try await Transcriber.transcribe(url, settings: s)
+            let payload = try AudioCompressor.compressForCloud(url)
+            let tCompress = Date()
+            let result = try await Transcriber.transcribe(payload, settings: s)
             let t1 = Date()
-            print(String(format: "transcribe: %.2fs via Gemini Key %d", t1.timeIntervalSince(t0), result.slot))
+            print(String(format: "compress: %.3fs (%d KB %@)", tCompress.timeIntervalSince(t0), payload.data.count / 1024, payload.mimeType))
+            print(String(format: "transcribe: %.2fs (api %.2fs) via Gemini Key %d", t1.timeIntervalSince(t0), t1.timeIntervalSince(tCompress), result.slot))
             if !result.skipped.isEmpty { print("skipped: \(result.skipped.joined(separator: " · "))") }
             print("text: \(result.text.trimmingCharacters(in: .whitespacesAndNewlines))")
         } catch {

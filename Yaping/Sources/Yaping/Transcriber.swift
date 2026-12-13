@@ -25,8 +25,16 @@ enum YapingError: LocalizedError {
 }
 
 enum HTTP {
+    private static let session: URLSession = {
+        let cfg = URLSessionConfiguration.default
+        cfg.waitsForConnectivity = false
+        cfg.timeoutIntervalForRequest = 25
+        cfg.timeoutIntervalForResource = 30
+        return URLSession(configuration: cfg)
+    }()
+
     static func send(_ req: URLRequest, body: Data) async throws -> [String: Any] {
-        let (data, resp) = try await URLSession.shared.upload(for: req, from: body)
+        let (data, resp) = try await session.upload(for: req, from: body)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
         let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
         guard (200..<300).contains(code) else {
@@ -50,16 +58,21 @@ enum Transcriber {
         var quotaWarning: String?
     }
 
-    /// Tries configured Gemini API keys in order (Key 1 -> Key 2 -> Key 3),
+    /// Tries configured Gemini API keys in order (Key 1 -> Key 5),
     /// automatically failing over when a key hits its rate limit or fails.
     static func transcribe(_ url: URL, settings s: AppSettings) async throws -> Transcript {
+        let payload = try AudioCompressor.compressForCloud(url)
+        return try await transcribe(payload, settings: s)
+    }
+
+    /// Transcribes an already-compressed audio payload so retries never re-encode the WAV file.
+    static func transcribe(_ payload: AudioCompressor.Payload, settings s: AppSettings) async throws -> Transcript {
         let configured = s.configuredGeminiSlots
         guard !configured.isEmpty else {
             throw YapingError.missingKey("Gemini")
         }
 
         let model = s.effectiveGeminiModel
-        let payload = try AudioCompressor.compressForCloud(url)
         var skipped: [String] = []
 
         for slot in configured {
@@ -85,6 +98,10 @@ enum Transcriber {
                 }
                 Log.write("transcribe via Gemini Key \(slot) failed: \(error.localizedDescription)")
                 skipped.append("Key \(slot): \(shortReason(error))")
+                // No point cycling through remaining keys when the device has no internet connection.
+                if let urlErr = error as? URLError, urlErr.code == .notConnectedToInternet {
+                    break
+                }
             }
         }
         throw YapingError.allFailed(skipped)

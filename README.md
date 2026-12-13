@@ -15,7 +15,7 @@
 
 | | Project | Summary | Type | Stack |
 |:---:|---|---|---|---|
-| <img src="Yaping/docs/icon.png" width="48" alt="Yaping"> | **[Yaping](Yaping/)** | Native, open-source voice dictation for macOS powered by Google Gemini 3.5 Transcribe. Press a shortcut, speak, and clean punctuated text appears wherever your cursor is. | Shipped app · v1.0.1 | Swift · AppKit |
+| <img src="Yaping/docs/icon.png" width="48" alt="Yaping"> | **[Yaping](Yaping/)** | Native, open-source voice dictation for macOS powered by Google Gemini Transcribe 1. Press a shortcut, speak, and clean punctuated text appears wherever your cursor is. | Shipped app · v1.0.1 | Swift · AppKit |
 | <img src="ShowUp-Web/docs/icon.png" width="48" alt="ShowUp"> | **[ShowUp](ShowUp-Web/)** | A daily check-in app for four fixed habits. Hold to check in, see an 18-week consistency heatmap instead of streaks, with a personal 21:00 "devices off" countdown. Installable PWA that syncs between phone and laptop. | Shipped web app · PWA | HTML · CSS · JS · Supabase |
 | ⚡ | **[ARUS](ARUS/)** | Energy-Aware Compute Intelligence. AI-driven workload placement that predicts runtime and energy per node and recommends the most energy-efficient machine for each job. | Product concept & pitch deck | Python · FastAPI · PostgreSQL · scikit-learn |
 | <img src="Z-Sharia/docs/images/icon.png" width="48" alt="Z-Sharia cat mascot icon"> | **[Z-Sharia](Z-Sharia/)** | Gamified Islamic economics and finance learning for Muslim university students, combining short lessons, everyday cases, quizzes, and a Remotion 30s teaser video. | Product concept, UI design & Remotion teaser | Remotion · React · TypeScript · Python |
@@ -25,7 +25,7 @@
 
 A lightweight menu-bar app that turns speech into ready-to-send text in any application, designed for mixed Indonesian-English speech.
 
-- Single-hop smart transcription via Google Gemini 3.5 Transcribe with automatic filler-word cleanup and self-correction handling
+- Single-hop smart transcription via Google Gemini Transcribe 1 with automatic filler-word cleanup and self-correction handling
 - Native WAV-to-M4A (AAC 32 kbps) compression on Apple Silicon for 1-2 second post-speech latency
 - Pause-aware segmentation and concurrent transcription for long recordings, preserving strict paste order
 - Multi-key Gemini failover, quota tracking, and local credential storage (`keys.json` with `0600` permissions)

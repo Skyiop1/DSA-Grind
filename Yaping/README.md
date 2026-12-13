@@ -4,7 +4,7 @@
 
 # Yaping
 
-**Native, open-source voice dictation for macOS, powered by Google Gemini 3.5 Transcribe.**
+**Native, open-source voice dictation for macOS, powered by Google Gemini Transcribe 1.**
 
 Press <kbd>⌘</kbd><kbd>⌥</kbd>, speak naturally, press again, and clean, punctuated text appears wherever your cursor is.
 
@@ -27,7 +27,7 @@ Yaping is a lightweight native menu-bar app for macOS that turns speech into rea
 
 ## Engineering Highlights & Features
 
-- **Clean single-hop transcription.** Uses **Google Gemini 3.5 Transcribe** (*smart* mode) directly without a secondary LLM pass: filler words ("uh", "um") are stripped and self-corrections ("at three, sorry, at four") are resolved automatically while keeping the speaker's natural phrasing.
+- **Clean single-hop transcription.** Uses **Google Gemini Transcribe 1** (*smart* mode) directly without a secondary LLM pass: filler words ("uh", "um") are stripped and self-corrections ("at three, sorry, at four") are resolved automatically while keeping the speaker's natural phrasing.
 - **Native cloud audio compression.** 16 kHz mono WAV recordings are compressed natively on macOS to **M4A (AAC 32 kbps)** before upload (**~7-10x smaller payload** in ~28 ms on Apple Silicon), keeping typical post-speech wait times around **1-2 seconds**.
 - **Non-blocking audio capture pipeline.** All disk I/O, sample-rate conversion, and segment rotation run on a dedicated serial `ioQueue` off the real-time audio tap thread to eliminate audio dropouts.
 - **Pause-aware segmentation & concurrent transcription.** Extended recordings split on sustained natural pauses (400 ms silence hysteresis) every **90-120 seconds** and transcribe concurrently while you keep speaking, while strictly preserving output and paste order.
@@ -91,7 +91,7 @@ flowchart TB
         KS[KeyStore<br/>local keys.json 0600] -.-> TR
         TI --> HI[HistoryStore]
     end
-    TR -->|HTTPS Interactions API| GEM[Google Gemini 3.5 Transcribe]
+    TR -->|HTTPS Interactions API| GEM[Google Gemini Transcribe 1]
 ```
 
 | Component | Responsibility |
@@ -167,7 +167,7 @@ Sources/Yaping/
 ├── AudioCompressor.swift      Native CoreAudio WAV to M4A (AAC 32 kbps) encoder
 ├── HotkeyMonitor.swift        Global ⌘⌥ / Fn / right-modifier shortcut detection
 ├── Transcriber.swift          Transcription orchestration, credential failover, cleanup
-├── Gemini.swift               Google Gemini 3.5 Transcribe client (Interactions API)
+├── Gemini.swift               Google Gemini Transcribe 1 client (Interactions API)
 ├── Quota.swift                Quota estimation, HTTP 429 cooldowns, 00:00 PT reset
 ├── FailedRecordings.swift     Local safety net for failed chunks (max 5 files)
 ├── TextInserter.swift         ⌘V insertion, smart spacing, race-free clipboard restore

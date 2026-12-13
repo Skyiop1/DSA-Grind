@@ -1,8 +1,9 @@
 import Foundation
 
-/// Google's Gemini 3.5 Transcribe via the Interactions API — one request, compressed audio sent inline.
+/// Google's Gemini Transcribe 1 via the Interactions API — one request, compressed audio sent inline.
 enum GeminiTranscriber {
     static let endpoint = URL(string: "https://generativelanguage.googleapis.com/v1beta/interactions")!
+    private static let requestTimeout: TimeInterval = 25
 
     static func transcribe(_ payload: AudioCompressor.Payload, apiKey: String, model: String, settings s: AppSettings) async throws -> String {
         var config: [String: Any] = [
@@ -22,7 +23,7 @@ enum GeminiTranscriber {
             "store": false,
         ]
 
-        var req = URLRequest(url: endpoint, timeoutInterval: 60)
+        var req = URLRequest(url: endpoint, timeoutInterval: requestTimeout)
         req.httpMethod = "POST"
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         req.setValue(apiKey, forHTTPHeaderField: "x-goog-api-key")

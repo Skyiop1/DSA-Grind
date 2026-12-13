@@ -132,7 +132,7 @@ private struct EngineTab: View {
 
     var body: some View {
         Form {
-            Section("Google Gemini 3.5 Transcribe") {
+            Section("Google Gemini Transcribe 1") {
                 TextField("Model", text: $s.geminiModel)
                 Toggle("Mode smart (buang “eh/emm” & ikuti koreksi, tanpa mengubah kata)", isOn: $s.geminiSmart)
                 Picker("Bahasa", selection: $s.language) {

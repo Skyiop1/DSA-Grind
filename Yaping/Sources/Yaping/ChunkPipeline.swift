@@ -99,6 +99,19 @@ final class ChunkPipeline {
             return .skipped
         }
 
+        // Compress once before retrying across attempts so retries don't re-encode the WAV file.
+        let payload: AudioCompressor.Payload
+        do {
+            payload = try AudioCompressor.compressForCloud(chunk.url)
+        } catch {
+            if !cancelled && !deleteOnFail {
+                FailedRecordings.shared.save(from: chunk.url)
+            } else {
+                try? FileManager.default.removeItem(at: chunk.url)
+            }
+            return .failed(error)
+        }
+
         var result: Transcriber.Transcript?
         var chunkError: Error?
         for attempt in 1...2 {
@@ -107,7 +120,7 @@ final class ChunkPipeline {
                 return .skipped
             }
             do {
-                result = try await Transcriber.transcribe(chunk.url, settings: settings)
+                result = try await Transcriber.transcribe(payload, settings: settings)
                 break
             } catch is CancellationError {
                 try? FileManager.default.removeItem(at: chunk.url)

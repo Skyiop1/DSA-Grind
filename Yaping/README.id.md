@@ -4,7 +4,7 @@
 
 # Yaping
 
-**Aplikasi dikte suara native dan open source untuk macOS, ditenagai Google Gemini 3.5 Transcribe.**
+**Aplikasi dikte suara native dan open source untuk macOS, ditenagai Google Gemini Transcribe 1.**
 
 Tekan <kbd>⌘</kbd><kbd>⌥</kbd>, bicara seperti biasa, tekan lagi, dan teks rapi lengkap dengan tanda baca langsung muncul di posisi kursormu.
 
@@ -27,7 +27,7 @@ Yaping adalah aplikasi menu bar native untuk macOS yang mengubah suara menjadi t
 
 ## Sorotan Rekayasa & Fitur Utama
 
-- **Transkripsi cerdas tanpa pemrosesan ganda.** Memanfaatkan **Google Gemini 3.5 Transcribe** (mode *smart*) langsung dalam satu jalur (*1-hop*): kata pengisi ("eh", "emm") dibuang dan koreksi diri ("jam tiga, eh maksudnya jam empat") dirapikan otomatis tanpa mengubah gaya bahasa asli pembicara.
+- **Transkripsi cerdas tanpa pemrosesan ganda.** Memanfaatkan **Google Gemini Transcribe 1** (mode *smart*) langsung dalam satu jalur (*1-hop*): kata pengisi ("eh", "emm") dibuang dan koreksi diri ("jam tiga, eh maksudnya jam empat") dirapikan otomatis tanpa mengubah gaya bahasa asli pembicara.
 - **Kompresi audio native untuk latensi rendah.** Rekaman 16 kHz mono WAV dikompresi secara native di macOS ke **M4A (AAC 32 kbps)** sebelum dikirim ke cloud (ukuran payload turun **~7-10x** dalam ~28 ms di Apple Silicon), menjaga waktu tunggu di kisaran **1-2 detik**.
 - **Pipeline audio bebas blokir (*lock-free audio tap*).** Seluruh penulisan disk, konversi *sample rate*, dan rotasi segmen dipindahkan ke serial `ioQueue` terpisah sehingga *real-time audio thread* tidak pernah mengalami *dropout*.
 - **Segmentasi adaptif & transkripsi paralel.** Rekaman panjang dipotong pada jeda bicara nyata (*silence hysteresis* 400 ms) setiap **90-120 detik**, lalu diunggah dan ditranskripsi secara paralel selagi pengguna masih bicara sambil menjaga urutan penempelan yang deterministik.
@@ -88,7 +88,7 @@ flowchart TB
         KS[KeyStore<br/>keys.json lokal 0600] -.-> TR
         TI --> HI[HistoryStore]
     end
-    TR -->|HTTPS Interactions API| GEM[Google Gemini 3.5 Transcribe]
+    TR -->|HTTPS Interactions API| GEM[Google Gemini Transcribe 1]
 ```
 
 | Komponen | Tanggung Jawab |
@@ -164,7 +164,7 @@ Sources/Yaping/
 ├── AudioCompressor.swift      Kompresi native CoreAudio WAV ke M4A (AAC 32 kbps)
 ├── HotkeyMonitor.swift        Deteksi shortcut global ⌘⌥ / Fn / modifier kanan
 ├── Transcriber.swift          Orkestrasi transkripsi, failover kredensial, normalisasi
-├── Gemini.swift               Klien Google Gemini 3.5 Transcribe (Interactions API)
+├── Gemini.swift               Klien Google Gemini Transcribe 1 (Interactions API)
 ├── Quota.swift                Pantauan kuota, cooldown HTTP 429, reset 00.00 PT
 ├── FailedRecordings.swift     Penyimpanan lokal audio gagal untuk retry (maks 5 file)
 ├── TextInserter.swift         Tempel ⌘V, spasi otomatis, pemulihan clipboard aman
